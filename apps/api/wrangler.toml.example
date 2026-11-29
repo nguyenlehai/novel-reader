@@ -1,0 +1,43 @@
+# Copy to wrangler.toml and fill the placeholders. Deploying, creating the D1
+# database and setting secrets are owner-approved operator actions.
+name = "novel-api"
+main = "src/worker.ts"
+compatibility_date = "2026-11-01"
+
+[vars]
+# Keep paused until schema, secrets, allowlist and budgets are verified.
+REMOTE_ENABLED = "0"
+APP_ALLOWLIST = "truyen-vn,novel-us"
+ALLOWED_ORIGINS = "https://REPLACE-truyen-tien.example,https://REPLACE-moonquill.example"
+RATE_LIMIT_MAX_REQUESTS = "120"
+RATE_LIMIT_MAX_WRITES = "60"
+# Public OAuth client IDs per app (comma separated, "app=value").
+GOOGLE_CLIENT_IDS = "truyen-vn=REPLACE.apps.googleusercontent.com,novel-us=REPLACE.apps.googleusercontent.com"
+ADMIN_EMAILS = "truyen-vn=REPLACE@example.com,novel-us=REPLACE@example.com"
+WEB_BASE_URL = "truyen-vn=https://REPLACE-truyen-tien.example,novel-us=https://REPLACE-moonquill.example"
+# "1" = no merchant configured yet: checkout returns a sandbox order instead.
+SANDBOX_PAYMENTS = "1"
+LEMONSQUEEZY_STORE_ID = ""
+# packId/planId=variantId pairs, e.g. "us-499=123456,us-plus-month=123457".
+LEMONSQUEEZY_VARIANTS = ""
+LEMONSQUEEZY_TEST_MODE = "1"
+META_PIXEL_ID = ""
+META_GRAPH_VERSION = "v23.0"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "truyen-db"
+database_id = "REPLACE_WITH_D1_DATABASE_ID"
+migrations_dir = "migrations"
+
+[[r2_buckets]]
+binding = "CHAPTERS"
+bucket_name = "truyen-chapters"
+
+# Daily cleanup of budget windows, idempotency markers and expired refresh tokens.
+[triggers]
+crons = ["17 20 * * *"]
+
+# Secrets: never put them in this file. Set with `wrangler secret put <NAME>`:
+#   AUTH_JWT_SECRET (>= 32 chars), PAYOS_CLIENT_ID, PAYOS_API_KEY, PAYOS_CHECKSUM_KEY,
+#   LEMONSQUEEZY_API_KEY, LEMONSQUEEZY_WEBHOOK_SECRET, META_CAPI_TOKEN

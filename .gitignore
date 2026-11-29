@@ -1,0 +1,19 @@
+node_modules
+.react-router
+build
+dist
+.vercel
+.wrangler
+.env
+.env.*
+!.env.example
+*.log
+.DS_Store
+coverage
+playwright-report
+test-results
+
+# Claude Code: personal settings and scratch state stay local
+.claude/settings.local.json
+.claude/worktrees/
+.claude/scheduled_tasks.lock

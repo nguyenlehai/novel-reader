@@ -1,0 +1,2 @@
+# Local `wrangler dev` secrets. Copy to .dev.vars (git-ignored) and use throwaway values.
+AUTH_JWT_SECRET=replace-with-a-local-secret-of-at-least-32-characters

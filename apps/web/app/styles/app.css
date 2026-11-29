@@ -1,0 +1,127 @@
+@import 'tailwindcss';
+@import 'tw-animate-css';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Market palettes: Truyện Tiên (jade & cinnabar) and Moonquill (midnight plum & amber). */
+:root,
+[data-market='vn'] {
+    --canvas: #f6f1e7;
+    --surface: #fffaf0;
+    --surface-2: #efe6d4;
+    --ink: #1f2a26;
+    --muted: #5d6b65;
+    --hero: #0f5d4e;
+    --hero-ink: #f6f1e7;
+    --action: #c2412d;
+    --action-ink: #ffffff;
+    --selected: #e9c46a;
+    --border: #ddd2bd;
+    --lock: #8a5a00;
+    --font-ui: 'Be Vietnam Pro', ui-sans-serif, system-ui, sans-serif;
+    --font-read: 'Noto Serif', Georgia, serif;
+}
+
+[data-market='vn'][data-theme='dark'] {
+    --canvas: #0e1a1f;
+    --surface: #15262c;
+    --surface-2: #1c323a;
+    --ink: #e8e2d4;
+    --muted: #9fb2ab;
+    --hero: #0b4a3e;
+    --hero-ink: #f6f1e7;
+    --action: #e0614c;
+    --action-ink: #1a0b07;
+    --selected: #d9b45a;
+    --border: #2a4249;
+    --lock: #e0b35c;
+}
+
+[data-market='us'] {
+    --canvas: #fbf6ef;
+    --surface: #fffdf9;
+    --surface-2: #f1e6f2;
+    --ink: #24152b;
+    --muted: #6b5873;
+    --hero: #3b1e4a;
+    --hero-ink: #fbf6ef;
+    --action: #e39b2d;
+    --action-ink: #2a1405;
+    --selected: #f3c969;
+    --border: #e4d6e6;
+    --lock: #8d4f00;
+    --font-ui: 'Inter', ui-sans-serif, system-ui, sans-serif;
+    --font-read: 'Literata', Georgia, serif;
+}
+
+[data-market='us'][data-theme='dark'] {
+    --canvas: #1a1020;
+    --surface: #26172e;
+    --surface-2: #31203b;
+    --ink: #f1e6f2;
+    --muted: #b9a5c2;
+    --hero: #2c1538;
+    --hero-ink: #fbf6ef;
+    --action: #f0ad45;
+    --action-ink: #2a1405;
+    --selected: #f3c969;
+    --border: #402b4b;
+    --lock: #f3c969;
+}
+
+@theme inline {
+    --color-canvas: var(--canvas);
+    --color-surface: var(--surface);
+    --color-surface-2: var(--surface-2);
+    --color-ink: var(--ink);
+    --color-muted: var(--muted);
+    --color-hero: var(--hero);
+    --color-hero-ink: var(--hero-ink);
+    --color-action: var(--action);
+    --color-action-ink: var(--action-ink);
+    --color-selected: var(--selected);
+    --color-border: var(--border);
+    --color-lock: var(--lock);
+    --font-sans: var(--font-ui);
+    --font-serif: var(--font-read);
+}
+
+@layer base {
+    html {
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: var(--font-ui);
+        -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+        min-height: 100dvh;
+        overflow-x: clip;
+    }
+
+    *:focus-visible {
+        outline: 2px solid var(--action);
+        outline-offset: 2px;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            transition-duration: 0.01ms !important;
+            scroll-behavior: auto !important;
+        }
+    }
+}
+
+/* Reader surface: values come from inline CSS variables set by the reader settings. */
+.reader-surface {
+    background: var(--reader-bg, var(--surface));
+    color: var(--reader-ink, var(--ink));
+}
+
+.reader-text p {
+    margin: 0 0 1.1em;
+    text-wrap: pretty;
+}
